@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "Settings": {
+      "title": "App Settings",
+      "description": "Global application settings like passwords.",
+      "type": "object",
+      "properties": {
+        "adminPassword": { "type": "string" },
+        "viewerPassword": { "type": "string" }
+      },
+      "required": ["adminPassword", "viewerPassword"]
+    },
+    "LiveSession": {
+      "title": "Live Broadcast Session",
+      "description": "Metadata for the current live broadcast.",
+      "type": "object",
+      "properties": {
+        "isActive": { "type": "boolean" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "viewerCount": { "type": "number" },
+        "currentPlace": { "type": "string" },
+        "distanceKm": { "type": "number" },
+        "currentSpeedKph": { "type": "number" },
+        "elapsedSeconds": { "type": "number" },
+        "lastLat": { "type": "number" },
+        "lastLng": { "type": "number" },
+        "route": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": { "type": "number" },
+              "lng": { "type": "number" },
+              "timestamp": { "type": "string" }
+            }
+          }
+        },
+        "broadcasterId": { "type": "string" }
+      }
+    },
+    "Message": {
+      "title": "Viewer Message",
+      "description": "Text messages sent from viewers to the admin.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "senderId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["text", "senderId", "timestamp"]
+    },
+    "SavedRide": {
+      "title": "Saved Ride",
+      "description": "A recorded cycling journey.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "durationSeconds": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "videoUrl": { "type": "string" },
+        "routeData": { "type": "string" },
+        "isVisible": { "type": "boolean" }
+      },
+      "required": ["title", "date", "durationSeconds", "distanceKm", "videoUrl", "isVisible"]
+    },
+    "Signaling": {
+      "title": "WebRTC Signaling",
+      "description": "Signals for P2P connection.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["offer", "answer", "candidate"] },
+        "data": { "type": "string" },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/settings/global": {
+      "schema": "Settings",
+      "description": "Global settings for the app."
+    },
+    "/sessions/active": {
+      "schema": "LiveSession",
+      "description": "The current active live session data."
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Chat messages collection."
+    },
+    "/rides/{rideId}": {
+      "schema": "SavedRide",
+      "description": "Completed recordings."
+    },
+    "/signaling/{signalId}": {
+      "schema": "Signaling",
+      "description": "WebRTC signaling messages."
+    }
+  }
+}

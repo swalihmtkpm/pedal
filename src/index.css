@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-primary: #ff4e00;
+  --color-secondary: #00FF00;
+  --color-accent: #dc2626; /* Red-600 */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  @apply bg-[#050505] text-white antialiased overflow-hidden;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #0a0a0a !important;
+}
+
+.leaflet-tile {
+  filter: invert(1) hue-rotate(180deg) brightness(0.6) contrast(1.2);
+}
+
+.video-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+}
+
+.glass {
+  @apply bg-white/5 border border-white/10;
+}
+
+.btn-bold {
+  @apply bg-white text-black px-6 py-2 font-black text-sm uppercase hover:bg-zinc-200 transition-colors tracking-widest;
+}
+
+.stat-value {
+  @apply font-mono font-bold italic tracking-tighter;
+}
+
+.label-caps {
+  @apply text-[10px] text-zinc-500 uppercase font-bold tracking-[0.2em];
+}

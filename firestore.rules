@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Settings
+    match /settings/global {
+      allow read: if true;
+      allow write: if true; // In a real app, this would be highly restricted
+    }
+
+    // Live Sessions
+    match /sessions/active {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Messages
+    match /messages/{messageId} {
+      allow read: if true;
+      allow create: if true;
+      allow delete: if true;
+    }
+
+    // Saved Rides
+    match /rides/{rideId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Signaling
+    match /signaling/{signalId} {
+      allow read, write: if true;
+    }
+  }
+}

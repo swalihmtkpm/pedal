@@ -1,0 +1,10 @@
+{
+  "projectId": "meemva-player",
+  "appId": "1:257675712646:web:40af4590602e26501d1907",
+  "apiKey": "AIzaSyAwSoTSaKFF-9H9_SIPd6L7w-EAzZz6hsM",
+  "authDomain": "meemva-player.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-b869eba7-89e0-476b-80da-3170f995f2db",
+  "storageBucket": "meemva-player.firebasestorage.app",
+  "messagingSenderId": "257675712646",
+  "measurementId": ""
+}

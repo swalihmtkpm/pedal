@@ -1,0 +1,6 @@
+{
+  "name": "Pedalcast",
+  "description": "Live cycling journey status with video, audio, and GPS tracking.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
